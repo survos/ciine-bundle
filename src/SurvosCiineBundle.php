@@ -40,7 +40,6 @@ class SurvosCiineBundle extends AbstractBundle
                             'type' => 'attribute',
                             'dir' => $entityDir,
                             'prefix' => 'Survos\\CiineBundle\\Entity',
-                            'alias' => 'Ciine',
                         ],
                     ],
                 ],
