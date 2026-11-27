@@ -1,5 +1,0 @@
-survos_ciine:
-  type: attribute
-  resource:
-    path: '@SurvosCiineBundle/src/Controller/'
-    namespace: Survos\CiineBundle\Controller

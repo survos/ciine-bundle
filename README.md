@@ -51,10 +51,8 @@ There are some special commands during the recording process.
 composer req easyadmin
 bin/console make:crud:dashboard
 bin/console debug:route easyadmin
-bin/console ciine:screenshot /admin
+bin/console doc:screenshot /admin
 bin/console ciine:copy .env.local
 ```
 
-`ciine:screenshot` uses [playwright-php/playwright](https://github.com/playwright-php/playwright) to drive your installed
-Google Chrome (Node 20+; `composer require --dev playwright-php/playwright`). Without Chrome, pass `--channel=chromium`
-after `vendor/bin/playwright-install chromium`.
+Screenshots come from survos/doc-bundle (`doc:screenshot`, headless Chrome).

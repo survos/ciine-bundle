@@ -10,6 +10,7 @@
     ],
     "type": "symfony-bundle",
     "require": {
+        "survos/kit-bundle": "^2.45",
         "php": "^8.5",
         "symfony/config": "^8.1",
         "symfony/console": "^8.1",
@@ -31,8 +32,7 @@
         "phpunit/phpunit": "^13.0",
         "symfony/framework-bundle": "^8.1",
         "symfony/routing": "^8.1",
-        "survos/state-bundle": "^2.5",
-        "playwright-php/playwright": "^1.5"
+        "survos/state-bundle": "^2.5"
     },
     "autoload": {
         "psr-4": {
@@ -57,8 +57,5 @@
         "allow-plugins": {
             "endroid/installer": true
         }
-    },
-    "suggest": {
-        "playwright-php/playwright": "Needed by ciine:screenshot; drives your installed Google Chrome (needs Node 20+)"
     }
 }

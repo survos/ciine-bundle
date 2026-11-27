@@ -5,30 +5,28 @@ declare(strict_types=1);
 namespace Survos\CiineBundle;
 
 use Survos\CiineBundle\Command\PlayCommand;
-use Survos\CiineBundle\Command\ScreenshotCommand;
 use Survos\CiineBundle\Command\UploadCommand;
 use Survos\CiineBundle\Controller\CastController;
-use Survos\CiineBundle\Controller\ScreenshotController;
 use Survos\CiineBundle\Service\CiineService;
 use Survos\CiineBundle\Twig\TwigExtension;
+use Survos\Kit\AbstractSurvosBundle;
+use Survos\Kit\Routing\ConfigurableRoutesInterface;
+use Survos\Kit\Traits\HasConfigurableRoutes;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\DependencyInjection\Reference;
-use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
-use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
-class SurvosCiineBundle extends AbstractBundle
+class SurvosCiineBundle extends AbstractSurvosBundle implements ConfigurableRoutesInterface
 {
-    protected string $extensionAlias = 'survos_ciine';
+    use HasConfigurableRoutes;
 
-    public function configureRoutes(RoutingConfigurator $routes): void
-    {
-        $routes->import(dirname(__DIR__).'/src/Controller/', 'attribute');
-    }
+    protected string $extensionAlias = 'survos_ciine';
 
     public function prependExtension(ContainerConfigurator $container, ContainerBuilder $builder): void
     {
+        parent::prependExtension($container, $builder);
+
         $entityDir = dirname(__DIR__).'/src/Entity';
 
         if ($builder->hasExtension('doctrine')) {
@@ -52,12 +50,14 @@ class SurvosCiineBundle extends AbstractBundle
      */
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
+        parent::loadExtension($config, $container, $builder);
+
         $builder->autowire(CiineService::class)
             ->setAutowired(true)
             ->setAutoconfigured(true)
             ->setPublic(true);
 
-        foreach ([ScreenshotController::class, CastController::class] as $class) {
+        foreach ([CastController::class] as $class) {
             $builder->autowire($class)
                 ->setPublic(true)
                 ->setAutowired(true)
@@ -79,9 +79,6 @@ class SurvosCiineBundle extends AbstractBundle
         //        $definition->setArgument('$seed', $config['seed']);
         //        $definition->setArgument('$prefix', $config['function_prefix']);
 
-        $builder->autowire(ScreenshotCommand::class)
-            ->addTag('console.command');
-
         $builder->autowire(UploadCommand::class)
             ->setArgument('$httpClient', new Reference('http_client'))
             ->setArgument('$projectDir', '%kernel.project_dir%')
@@ -101,6 +98,7 @@ class SurvosCiineBundle extends AbstractBundle
 
     public function configure(DefinitionConfigurator $definition): void
     {
+        $this->addRouteOptions($definition->rootNode()->children(), '');
         // since the configuration is short, we can add it here
         $definition->rootNode()
             ->children()
